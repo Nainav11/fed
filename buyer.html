@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RealEstatePro • Buy</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="bg-slate-50">
+  <!-- Nav -->
+  <header class="sticky top-0 z-20 bg-white/80 backdrop-blur border-b">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="buyer.html" class="flex items-center gap-2 font-semibold text-lg">
+        <span class="text-2xl">🏙️</span> RealEstate<span class="text-blue-600">Pro</span>
+      </a>
+      <div class="flex items-center gap-2">
+        <a href="seller.html" class="px-3 py-2 rounded hover:bg-slate-100 text-sm">Seller</a>
+        <button id="logoutBtn" class="btn-ghost">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <h1 class="hero-title">Find your perfect home</h1>
+    <p class="hero-sub">Powerful filters, favorites, and side-by-side comparison built-in.</p>
+  </section>
+
+  <main class="max-w-6xl mx-auto px-4 -mt-12">
+    <!-- Filters -->
+    <div class="card p-4 mb-6">
+      <div class="flex flex-wrap gap-2">
+        <input id="f-text" class="form-input w-56" placeholder="City or neighborhood…" />
+        <select id="f-type" class="form-input w-44">
+          <option value="">Type</option>
+          <option>Apartment</option><option>Villa</option><option>Independent House</option>
+          <option>Penthouse</option><option>Studio</option><option>Office Space</option><option>Plot/Land</option>
+        </select>
+        <select id="f-bhk" class="form-input w-28">
+          <option value="">BHK</option>
+          <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6+</option>
+        </select>
+        <select id="f-status" class="form-input w-52">
+          <option value="">Status</option>
+          <option>Ready to Move</option><option>Under Construction</option><option>New Launch</option><option>Resale</option>
+        </select>
+        <select id="f-furnishing" class="form-input w-48">
+          <option value="">Furnishing</option>
+          <option>Unfurnished</option><option>Semi-Furnished</option><option>Fully Furnished</option>
+        </select>
+        <input id="f-minp" class="form-input w-40" type="number" min="0" step="10000" placeholder="Min Price (₹)" />
+        <input id="f-maxp" class="form-input w-40" type="number" min="0" step="10000" placeholder="Max Price (₹)" />
+        <select id="f-sort" class="form-input w-48">
+          <option value="newest">Sort: Newest</option>
+          <option value="priceAsc">Price: Low → High</option>
+          <option value="priceDesc">Price: High → Low</option>
+          <option value="areaDesc">Area: Large → Small</option>
+        </select>
+        <button id="f-clear" class="btn-ghost">Clear</button>
+      </div>
+    </div>
+
+    <div class="flex items-end justify-between mb-3">
+      <h2 class="text-xl font-semibold" id="resultTitle">Results</h2>
+      <small id="resultCount" class="text-slate-500"></small>
+    </div>
+
+    <div id="buyerGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+  </main>
+
+  <!-- Sticky Compare Bar -->
+  <div id="compareBar" class="hidden fixed bottom-0 inset-x-0 bg-white border-t shadow-2xl p-3">
+    <div class="max-w-6xl mx-auto flex items-center justify-between gap-3">
+      <div id="compareSel" class="flex flex-wrap gap-2"></div>
+      <div class="flex items-center gap-2">
+        <button id="compareClear" class="btn-ghost">Clear</button>
+        <button id="compareGo" class="btn-primary">Compare</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Compare Modal -->
+  <dialog id="detailsDialog" class="modal"></dialog>
+  <dialog id="compareDialog" class="modal"></dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>

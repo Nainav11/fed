@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RealEstatePro • Login</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="bg-slate-50">
+  <!-- Nav -->
+  <header class="sticky top-0 z-20 bg-white/80 backdrop-blur border-b">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2 font-semibold text-lg">
+        <span class="text-2xl">🏙️</span> RealEstate<span class="text-blue-600">Pro</span>
+      </a>
+      <nav class="hidden sm:flex gap-2 text-sm text-slate-600">
+        <a class="px-3 py-2 rounded hover:bg-slate-100" href="buyer.html">Buy</a>
+        <a class="px-3 py-2 rounded hover:bg-slate-100" href="seller.html">Sell</a>
+      </nav>
+    </div>
+  </header>
+  <!-- Hero -->
+  <section class="relative">
+    <img class="w-full h-[280px] object-cover"
+         src="https://images.unsplash.com/photo-1505691938895-1758d7feb511?q=80&w=1600&auto=format&fit=crop"
+         alt="">
+    <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-black/0"></div>
+    <div class="absolute inset-0 flex items-end justify-center pb-8">
+      <div class="text-white text-center">
+        <h1 class="text-3xl font-bold text-center mb-6 -mt-4">Welcome to RealEstatePro</h1>
+        <p class="opacity-95">Sign in as <b>Seller</b> to post homes, or <b>Buyer</b> to search, save & compare.</p>
+      </div>
+    </div>
+  </section>
+  <!-- Login Card -->
+  <main class="max-w-xl mx-auto px-4">
+    <form id="loginForm" class="bg-white shadow-card rounded-2xl p-6 -mt-16 relative">
+      <div class="grid gap-4">
+        <div>
+          <label class="form-label">Email</label>
+          <input id="loginEmail" type="email" class="form-input" placeholder="you@example.com" required />
+        </div>
+        <div>
+          <label class="form-label">Password</label>
+          <input id="loginPassword" type="password" class="form-input" placeholder="••••••••" required />
+        </div>
+        <div>
+          <label class="form-label">Role</label>
+          <select id="loginRole" class="form-input" required>
+            <option value="">Select role</option>
+            <option value="buyer">Buyer</option>
+            <option value="seller">Seller</option>
+          </select>
+        </div>
+      </div>
+      <div class="flex items-center justify-between mt-5">
+        <button class="btn-primary" type="submit">Continue</button>
+      </div>
+    </form>
+  </main>
+  <footer class="max-w-6xl mx-auto px-4 py-10 text-center text-slate-500 text-sm">
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>

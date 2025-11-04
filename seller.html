@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RealEstatePro • Seller</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="bg-slate-50">
+  <!-- Nav -->
+  <header class="sticky top-0 z-20 bg-white/80 backdrop-blur border-b">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="buyer.html" class="flex items-center gap-2 font-semibold text-lg">
+        <span class="text-2xl">🏙️</span> RealEstate<span class="text-blue-600">Pro</span>
+      </a>
+      <div class="flex items-center gap-2">
+        <span id="navUser" class="hidden sm:inline text-sm text-slate-600"></span>
+        <a href="buyer.html" class="px-3 py-2 rounded hover:bg-slate-100 text-sm">Buyer</a>
+        <button id="logoutBtn" class="btn-ghost">Logout</button>
+      </div>z
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero small">
+    <h1 class="hero-title">Seller Dashboard</h1>
+    <p class="hero-sub">Add new properties and manage your listings.</p>
+  </section>
+
+  <main class="max-w-6xl mx-auto px-4 space-y-8 -mt-12">
+    <!-- Add / Edit Form -->
+    <form id="sellerForm" class="card p-5">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div><label class="form-label">Title</label><input id="s-title" class="form-input" placeholder="Modern 3BHK in Andheri West" required></div>
+        <div><label class="form-label">City</label><input id="s-city" class="form-input" placeholder="Mumbai" required></div>
+        <div><label class="form-label">Neighborhood</label><input id="s-neighborhood" class="form-input" placeholder="Andheri West" required></div>
+
+        <div><label class="form-label">Price (₹)</label><input id="s-price" type="number" min="0" step="10000" class="form-input" placeholder="15000000" required></div>
+        <div><label class="form-label">Area (sq ft)</label><input id="s-area" type="number" min="100" step="10" class="form-input" placeholder="1450" required></div>
+        <div><label class="form-label">Year Built</label><input id="s-year" type="number" min="1950" max="2099" step="1" class="form-input" placeholder="2019" required></div>
+
+        <div>
+          <label class="form-label">Type</label>
+          <select id="s-type" class="form-input" required>
+            <option value="">Select</option>
+            <option>Apartment</option><option>Villa</option><option>Independent House</option>
+            <option>Penthouse</option><option>Studio</option><option>Office Space</option><option>Plot/Land</option>
+          </select>
+        </div>
+        <div>
+          <label class="form-label">BHK</label>
+          <select id="s-bhk" class="form-input" required>
+            <option value="">Select</option>
+            <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6+</option>
+          </select>
+        </div>
+        <div>
+          <label class="form-label">Status</label>
+          <select id="s-status" class="form-input" required>
+            <option>Ready to Move</option><option>Under Construction</option><option>New Launch</option><option>Resale</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="form-label">Furnishing</label>
+          <select id="s-furnishing" class="form-input" required>
+            <option>Unfurnished</option><option>Semi-Furnished</option><option>Fully Furnished</option>
+          </select>
+        </div>
+        <div><label class="form-label">Amenities (comma separated)</label><input id="s-amenities" class="form-input" placeholder="Parking, Gym, Pool"></div>
+        <div><label class="form-label">Image URL</label><input id="s-image" type="url" class="form-input" placeholder="https://images.unsplash.com/photo-..." required></div>
+
+        <div class="sm:col-span-2 lg:col-span-3">
+          <label class="form-label">Description</label>
+          <textarea id="s-desc" rows="3" class="form-input" placeholder="Short description..."></textarea>
+        </div>
+      </div>
+      <div class="flex items-center justify-end gap-2 mt-4">
+        <button class="btn-ghost" type="reset">Reset</button>
+        <button id="saveListingBtn" class="btn-primary" type="submit">Add Listing</button>
+      </div>
+    </form>
+
+    <!-- Listings -->
+    <div class="flex items-end justify-between">
+      <h2 class="text-xl font-semibold">Your Listings</h2>
+      <small id="sellerCount" class="text-slate-500"></small>
+    </div>
+    <div id="sellerListings" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+  </main>
+
+  <dialog id="detailsDialog" class="modal"></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
